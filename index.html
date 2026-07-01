@@ -131,37 +131,43 @@
             margin-top: 2px;
         }
         .header-actions {
-    position: relative;
+    posi.header-actions {
     display: flex;
+    align-items: center;   /* اضافه شد */
     gap: 0.5rem;
 }
-        }
-        
-        .header-btn {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 141, 0, 0.3);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s;
-            color: #ff8d00;
-            position: relative;
-        }
-        
-        .header-btn:hover {
-            background: rgba(255, 141, 0, 0.15);
-            border-color: #ff8d00;
-            transform: scale(1.05);
-        }
-        
-        .header-btn i {
-            width: 20px;
-            height: 20px;
-        }
+
+.header-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 141, 0, 0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #ff8d00;
+    position: relative;
+}
+
+.header-btn:hover {
+    background: rgba(255, 141, 0, 0.15);
+    border-color: #ff8d00;
+    transform: scale(1.05);
+    transform-origin: center;   /* اضافه شد */
+}
+
+.header-btn i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    flex-shrink: 0;   /* اضافه شد */
+}
         
         .hamburger-menu {
             position: absolute;
