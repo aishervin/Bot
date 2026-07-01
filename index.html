@@ -573,38 +573,39 @@
         }
         
         .compiler-body { 
-            flex: 1; 
-            overflow: hidden; 
-            position: relative; 
-            background: #0a0a0a; 
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-        }
+    flex: 1; 
+    overflow: hidden; 
+    position: relative; 
+    background: #0a0a0a; 
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;  /* این خط رو اضافه کن */
+}
         
         .compiler-body .preview-frame { 
-            width: 100%; 
-            flex: 1;
-            border: none; 
-            background: white; 
-            display: block;
-            min-height: 0;
-        }
+    width: 100%; 
+    flex: 1;           /* به جای height: 100% از flex:1 استفاده کن */
+    border: none; 
+    background: white; 
+    display: block;
+    min-height: 0;
+}
         
         .compiler-body .source-view { 
-            padding: 1rem; 
-            font-family: 'Courier New', monospace; 
-            font-size: 0.8rem; 
-            color: #e5e7eb; 
-            white-space: pre-wrap; 
-            word-break: break-all; 
-            flex: 1;
-            overflow: auto; 
-            margin: 0; 
-            background: #0d1117; 
-            display: none;
-            min-height: 0;
-        }
+    padding: 1rem; 
+    font-family: 'Courier New', monospace; 
+    font-size: 0.8rem; 
+    color: #e5e7eb; 
+    white-space: pre-wrap; 
+    word-break: break-all; 
+    flex: 1;           /* به جای height: 100% از flex:1 استفاده کن */
+    overflow: auto; 
+    margin: 0; 
+    background: #0d1117; 
+    display: none;
+    min-height: 0;
+}
         
         .compiler-body .empty-state { 
             display: flex; 
@@ -869,6 +870,10 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+   #compiler-tab {
+    display: flex;
+    flex-direction: column;
+    padding: 0;  /* یا 0.5rem */
     </style>
  </head>
  <body>
