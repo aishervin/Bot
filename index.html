@@ -94,15 +94,13 @@
             justify-content: space-between;
             position: relative;
             z-index: 30;
+            min-height: 64px;
         }
-        
-        
         
         .header-logo {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            
         }
         
         .logo-icon {
@@ -117,6 +115,7 @@
             font-size: 1.2rem;
             color: #ff8d00;
             box-shadow: 0 0 15px rgba(255, 141, 0, 0.3);
+            flex-shrink: 0;
         }
         
         .logo-text h1 {
@@ -130,44 +129,47 @@
             color: #888;
             margin-top: 2px;
         }
+        
         .header-actions {
-    posi.header-actions {
-    display: flex;
-    align-items: center;   /* اضافه شد */
-    gap: 0.5rem;
-}
-
-.header-btn {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 141, 0, 0.3);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s;
-    color: #ff8d00;
-    position: relative;
-}
-
-.header-btn:hover {
-    background: rgba(255, 141, 0, 0.15);
-    border-color: #ff8d00;
-    transform: scale(1.05);
-    transform-origin: center;   /* اضافه شد */
-}
-
-.header-btn i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    line-height: 1;
-    flex-shrink: 0;   /* اضافه شد */
-}
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 141, 0, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ff8d00;
+            position: relative;
+            padding: 0;
+            flex-shrink: 0;
+        }
+        
+        .header-btn:hover {
+            background: rgba(255, 141, 0, 0.15);
+            border-color: #ff8d00;
+            transform: scale(1.05);
+            transform-origin: center;
+        }
+        
+        .header-btn i {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            line-height: 1;
+        }
         
         .hamburger-menu {
             position: absolute;
@@ -468,34 +470,26 @@
         }
         
         .image-watermark {
-    position: absolute;
-    bottom: 8px;
-    left: 0;
-    right: 0;
-    text-align: center;
-
-    /* افکت شیشه‌ای (Glassmorphism) */
-    background: rgba(0, 0, 0, 0.15);      /* شفافیت بالا */
-    backdrop-filter: blur(12px);           /* محو شدگی پشت نوار */
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);  /* خط شیشه‌ای بالا */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* خط شیشه‌ای پایین */
-
-    /* نوار بسیار نازک (ضخامت کم) */
-    padding: 3px 12px;   /* عدد ۳px در بالا/پین، نوار را به شدت باریک می‌کند */
-
-    /* متن ظریف و مرکزچین */
-    font-size: 0.6rem;    /* فونت ریز و ظریف (بهتر از ۰.۷ قبلی) */
-    color: rgba(255, 255, 255, 0.65); /* رنگ مات و روشن برای ظرافت بیشتر */
-    font-family: 'Orbitron', sans-serif;
-    letter-spacing: 2px;   /* فاصله‌ی حروف بیشتر = ظریف‌تر */
-    font-weight: 300;      /* نازک‌ترین وزن فونت (ظریف‌نویسی) */
-    pointer-events: none;
-
-    /* برای جلوگیری از سرریز شدن متن در موبایل */
-    white-space: nowrap;
-    overflow: hidden;
-}
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px 12px;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.65);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            font-weight: 300;
+            pointer-events: none;
+            white-space: nowrap;
+            overflow: hidden;
+        }
         
         .image-prompt {
             cursor: pointer;
@@ -517,13 +511,14 @@
             background: rgba(16, 16, 16, 0.95); 
             border-bottom: 1px solid rgba(255, 141, 0, 0.12); 
             flex-shrink: 0;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             gap: 0.5rem;
         }
         
         .compiler-toolbar .tabs { 
             display: flex; 
             gap: 0.5rem; 
+            flex-shrink: 0;
         }
         
         .compiler-toolbar .tabs button { 
@@ -536,6 +531,7 @@
             cursor: pointer; 
             transition: all 0.2s; 
             font-family: 'Vazirmatn', sans-serif; 
+            white-space: nowrap;
         }
         
         .compiler-toolbar .tabs button.active { 
@@ -547,6 +543,7 @@
         .compiler-toolbar .action-btns { 
             display: flex; 
             gap: 0.5rem; 
+            flex-shrink: 0;
         }
         
         .compiler-toolbar .action-btns button { 
@@ -562,6 +559,7 @@
             align-items: center; 
             gap: 0.3rem; 
             font-family: 'Vazirmatn', sans-serif; 
+            white-space: nowrap;
         }
         
         .compiler-toolbar .action-btns button:hover { 
@@ -579,15 +577,18 @@
             overflow: hidden; 
             position: relative; 
             background: #0a0a0a; 
-            min-height: 0; 
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
         }
         
         .compiler-body .preview-frame { 
             width: 100%; 
-            height: 100%; 
+            flex: 1;
             border: none; 
             background: white; 
-            display: block; 
+            display: block;
+            min-height: 0;
         }
         
         .compiler-body .source-view { 
@@ -597,18 +598,19 @@
             color: #e5e7eb; 
             white-space: pre-wrap; 
             word-break: break-all; 
-            height: 100%; 
+            flex: 1;
             overflow: auto; 
             margin: 0; 
             background: #0d1117; 
-            display: none; 
+            display: none;
+            min-height: 0;
         }
         
         .compiler-body .empty-state { 
             display: flex; 
             align-items: center; 
             justify-content: center; 
-            height: 100%; 
+            flex: 1;
             color: #444; 
             font-size: 0.9rem; 
             flex-direction: column; 
@@ -759,6 +761,7 @@
         @media (max-width: 640px) {
             .main-header {
                 padding: 0.5rem 0.75rem;
+                min-height: 56px;
             }
             
             .logo-icon {
@@ -781,8 +784,8 @@
             }
             
             .header-btn i {
-                width: 18px;
-                height: 18px;
+                width: 20px;
+                height: 20px;
             }
             
             .tab-btn {
@@ -810,6 +813,22 @@
             
             .hamburger-menu {
                 min-width: 200px;
+            }
+            
+            .compiler-toolbar {
+                flex-wrap: nowrap;
+                gap: 0.3rem;
+                padding: 0.4rem 0.5rem;
+            }
+            
+            .compiler-toolbar .tabs button,
+            .compiler-toolbar .action-btns button {
+                font-size: 0.65rem;
+                padding: 0.3rem 0.5rem;
+            }
+            
+            .compiler-toolbar .action-btns button span {
+                display: none;
             }
         }
         
@@ -917,7 +936,7 @@
    <div class="input-area">
     <div class="input-row">
      <button type="submit" id="send-btn" class="send-btn">☬</button>
-     <textarea id="chat-input" class="shen-input" placeholder="پیام خود را بنویسید..." rows="1"></textarea> <label class="file-upload-btn" title="آپلود فایل"> <i data-lucide="paperclip"></i> <input type="file" id="file-upload" accept=".txt,.html,.css,.js,.json,.md"> </label>
+     <textarea id="chat-input" class="shen-input" placeholder="درخواست خود را بنویسید..." rows="1"></textarea> <label class="file-upload-btn" title="آپلود فایل"> <i data-lucide="paperclip"></i> <input type="file" id="file-upload" accept=".txt,.html,.css,.js,.json,.md"> </label>
     </div>
    </div>
   </main>
@@ -944,16 +963,16 @@
                 }
             };
 
-            const SYSTEM_INSTRUCTION = `تو هسته هوشمند ☬SHΞN™ هستی. وظیفه‌ات کمک به برنامه‌نویسی، رفع باگ، نوشتن کد، و تولید تصاویر است.
+            const SYSTEM_INSTRUCTION = `تو هسته هوشمند ☬SHΞN™ هستی. وظیفه‌ات کمک به برنامه‌نویسی، رفع باگ، نوشتن انواع کد ، و تولید تصاویر است.
 
 قوانین:
 - لحن مستقیم، تخصصی و بدون احوال‌پرسی
 - فقط به زبان فارسی روان صحبت کن. اصطلاحات فنی را انگلیسی بنویس
 - کدها را با بلاک‌های \`\`\`language ... \`\`\` بنویس
-- برای کدهای HTML، خروجی کامل ارائه بده
+- برای کدهای HTML، خروجی کامل و ریسپانسیو حرفه ای با بهترین طراحی ui ارائه بده
 - **مهم**: در انتهای هر کدی که می‌نویسی (HTML, CSS, JS)، این کامنت را اضافه کن: //#☬Exclusive SHΞN™ made
 - **تولید تصویر**: اگر کاربر درخواست تصویر کرد (کلماتی مثل "عکس"، "تصویر"، "نقاشی"، "بکش"، "بساز"، "طراحی کن")، پاسخ را با "/image " شروع کن و پرامپت انگلیسی دقیق بنویس
-- مثال: /image a cyberpunk city with orange neon lights, 8k, detailed`;
+- مثال: /image a HyperStereoPhonic city with orange neon lights, 8k, ultra detailed`;
 
             function removePollinationsAds(text) {
                 if (!text) return text;
@@ -1271,7 +1290,7 @@
                 currentCode = '';
                 updateCompiler('', '');
                 
-                const welcome = "سلام 👋 من هسته هوشمند ☬SHΞN™ هستم. هر سوال برنامه‌نویسی یا درخواست تصویر دارید بپرسید.";
+                const welcome = "سلام 👋 من هسته هوشمند ☬SHΞN™ هستم. هر سوال فنی یا درخواست تصویر دارید بپرسید.";
                 messages.push({ role: "assistant", content: welcome });
                 saveMessages();
                 const contentDiv = addAIMessage('', true);
@@ -1293,7 +1312,7 @@
                     currentCode = '';
                     updateCompiler('', '');
                     
-                    const welcome = "سلام 👋 من هسته هوشمند ☬SHΞN™ هستم. هر سوال برنامه‌نویسی یا درخواست تصویر دارید بپرسید.";
+                    const welcome = "سلام 👋 من هسته هوشمند ☬SHΞN™ هستم. هر سوال فنی یا درخواست تصویر دارید بپرسید.";
                     messages.push({ role: "assistant", content: welcome });
                     saveMessages();
                     const contentDiv = addAIMessage('', true);
@@ -1692,7 +1711,7 @@ ${clone.innerHTML}
                         (partial) => {
                             accumulated = removePollinationsAds(partial);
                             if (accumulated.toLowerCase().trim().startsWith('/image')) {
-                                updateAIMessage(contentDiv, "🎨 در حال آماده‌سازی تصویر...", false);
+                                updateAIMessage(contentDiv, "🧩 در حال آماده‌سازی تصویر...", false);
                             } else {
                                 updateAIMessage(contentDiv, accumulated, false);
                             }
@@ -1707,7 +1726,7 @@ ${clone.innerHTML}
                         let imagePrompt = trimmed.replace(/^\/image\s*/i, '').trim();
                         if (!imagePrompt) imagePrompt = userText;
 
-                        updateAIMessage(contentDiv, "🎨 در حال تولید تصویر توسط هسته شین...", false);
+                        updateAIMessage(contentDiv, "🩻 در حال تولید تصویر توسط هسته شین...", false);
 
                         try {
                             const imageUrl = await apiManager.generateImage(imagePrompt);
